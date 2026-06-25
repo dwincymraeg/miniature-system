@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GHOST Fund HQ</title>
+  <meta name="description" content="A sick-looking online savings tracker for earning a GHOST E-Teru e-bike through website jobs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+
+  <main class="shell">
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">⚡</span>
+          <span>GHOST FUND HQ</span>
+        </div>
+        <div class="sync-pill" id="syncStatus">Connecting…</div>
+      </nav>
+
+      <section class="hero-grid">
+        <div>
+          <p class="eyebrow">Project GHOST • Website money → e-MTB</p>
+          <h1>Earn the bike.<br><span>Unlock the beast.</span></h1>
+          <p class="intro">
+            Track every £330 website mission, boost your savings, and save the plan online with Netlify storage.
+            No boring spreadsheet energy.
+          </p>
+
+          <div class="cta-row">
+            <button class="primary" id="addQuickPaid">+ Add paid £330 website</button>
+            <button class="ghost-btn" id="openSettings">Edit target</button>
+          </div>
+        </div>
+
+        <aside class="boss-card">
+          <div class="boss-top">
+            <span>FINAL BOSS</span>
+            <strong id="goalLabel">2026 GHOST E-Teru</strong>
+          </div>
+          <div class="bike-orb">
+            <div class="wheel left-wheel"></div>
+            <div class="wheel right-wheel"></div>
+            <div class="bike-frame"></div>
+            <div class="spark">✦</div>
+          </div>
+          <div class="boss-stats">
+            <div>
+              <small>Target</small>
+              <b id="targetStat">£2,199</b>
+            </div>
+            <div>
+              <small>Websites</small>
+              <b id="websitesNeeded">7</b>
+            </div>
+            <div>
+              <small>Unlocked</small>
+              <b id="percentStat">0%</b>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </header>
+
+    <section class="sync-card" id="syncCard">
+      <div>
+        <h2>Online save code</h2>
+        <p>
+          Your plan saves to Netlify Blobs using this code. Use the same code on another device to load the same plan.
+          Keep it private-ish — it is not a bank vault.
+        </p>
+      </div>
+      <div class="sync-controls">
+        <input id="syncKeyInput" placeholder="ghost-sol-1234">
+        <button id="loadKeyBtn">Load / Save online</button>
+        <button class="ghost-btn" id="newKeyBtn">New code</button>
+      </div>
+    </section>
+
+    <section class="dashboard">
+      <article class="panel progress-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Banked</p>
+            <h2 id="bankedAmount">£0</h2>
+          </div>
+          <div class="rank" id="rankLabel">Rookie Rider</div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="leftAmount">£2,199 left</span>
+            <span id="overAmount">£0 over</span>
+          </div>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini-stat">
+            <small>Paid websites</small>
+            <strong id="paidCount">0</strong>
+          </div>
+          <div class="mini-stat">
+            <small>Cash boosts</small>
+            <strong id="boostTotal">£0</strong>
+          </div>
+          <div class="mini-stat">
+            <small>Next mission</small>
+            <strong id="nextMission">Website 1</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel plan-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Missions</p>
+            <h2>7-site unlock path</h2>
+          </div>
+          <button class="small-btn" id="resetDemo">Starter plan</button>
+        </div>
+        <div class="mission-list" id="missionList"></div>
+      </article>
+    </section>
+
+    <section class="forms-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Add work</p>
+            <h2>Website mission</h2>
+          </div>
+        </div>
+
+        <form id="jobForm" class="stack">
+          <label>
+            Website / project name
+            <input name="title" placeholder="e.g. Carys Event Wi‑Fi site" required>
+          </label>
+          <label>
+            Client
+            <input name="client" placeholder="e.g. Carys Morgan">
+          </label>
+          <div class="two">
+            <label>
+              Amount
+              <input name="amount" type="number" min="0" step="1" value="330">
+            </label>
+            <label>
+              Status
+              <select name="status">
+                <option value="lead">Lead</option>
+                <option value="building">Building</option>
+                <option value="sent">Sent invoice</option>
+                <option value="paid">Paid</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Notes
+            <textarea name="notes" placeholder="What needs doing? Pages, logo, deadline, ideas..."></textarea>
+          </label>
+          <button class="primary" type="submit">Add website</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Boosters</p>
+            <h2>Extra money drops</h2>
+          </div>
+        </div>
+
+        <form id="boostForm" class="stack">
+          <label>
+            Boost name
+            <input name="title" placeholder="e.g. Birthday money, chores, side job" required>
+          </label>
+          <label>
+            Amount
+            <input name="amount" type="number" min="0" step="1" placeholder="25" required>
+          </label>
+          <button class="primary" type="submit">Add boost</button>
+        </form>
+
+        <div class="boost-list" id="boostList"></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Job board</p>
+          <h2>Your website pipeline</h2>
+        </div>
+        <div class="save-stamp" id="saveStamp">Not saved yet</div>
+      </div>
+      <div class="job-board" id="jobBoard"></div>
+    </section>
+
+    <section class="forms-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Bike day</p>
+            <h2>Unlock checklist</h2>
+          </div>
+        </div>
+        <div id="wishlist" class="wishlist"></div>
+        <form id="wishForm" class="inline-form">
+          <input name="name" placeholder="Add checklist item">
+          <input name="cost" type="number" min="0" step="1" placeholder="£">
+          <button>Add</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Rules</p>
+            <h2>Sol’s boss rules</h2>
+          </div>
+        </div>
+        <textarea id="notes" class="big-notes"></textarea>
+        <div class="note-actions">
+          <button class="primary" id="saveNotes">Save notes</button>
+          <button class="ghost-btn" id="downloadBackup">Download backup</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-card" id="settingsForm">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Tune the mission</p>
+          <h2>Target settings</h2>
+        </div>
+        <button class="close-btn" value="cancel">×</button>
+      </div>
+
+      <label>
+        Goal name
+        <input name="goalName" id="goalNameInput">
+      </label>
+      <label>
+        Bike target
+        <input name="target" id="targetInput" type="number" min="1" step="1">
+      </label>
+      <label>
+        Website price
+        <input name="jobRate" id="jobRateInput" type="number" min="1" step="1">
+      </label>
+      <label>
+        Emergency/reserve target
+        <input name="reserveTarget" id="reserveTargetInput" type="number" min="0" step="1">
+      </label>
+      <button class="primary" value="default">Save settings</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+  <canvas id="confetti"></canvas>
+
+  <script src="/assets/app.js" type="module"></script>
+</body>
+</html>

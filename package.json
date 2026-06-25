@@ -1,0 +1,17 @@
+{
+  "name": "ghost-fund-hq",
+  "version": "1.0.0",
+  "description": "A Netlify + Netlify Blobs savings tracker for buying a GHOST E-Teru e-MTB.",
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "deploy": "netlify deploy --prod",
+    "start": "netlify dev"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^9.1.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.37.4"
+  }
+}
